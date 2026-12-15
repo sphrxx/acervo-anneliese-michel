@@ -38,9 +38,23 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--vinho); outlin
 #topo img { display: block; width: 78px; height: 98px; object-fit: cover; object-position: top; border: 1px solid var(--hera); }
 #topo .nome { font: bold 28px/1.15 "Trebuchet MS", Verdana, sans-serif; color: var(--hera); text-decoration: none; }
 #topo p { margin: 4px 0 0; }
+/* Seletor de idioma: botão com a bandeira, abre a lista */
+.idioma { position: relative; margin-left: auto; align-self: flex-start; }
+#topo .idioma summary { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 8px; font-size: 12px; white-space: nowrap; list-style: none; }
+.idioma summary::-webkit-details-marker { display: none; }
+.idioma summary::after { content: "▾"; }
+.idioma[open] summary::after { content: "▴"; }
+#topo .idioma img { display: block; width: 21px; height: 14px; object-fit: fill; border: 1px solid var(--borda); }
+.idioma ul { position: absolute; right: 0; z-index: 2; min-width: 140px; margin: 2px 0 0; padding: 3px 0; list-style: none; background: var(--pagina); border: 1px solid var(--hera); }
+.idioma li a { display: flex; align-items: center; gap: 8px; padding: 5px 10px; white-space: nowrap; }
+.idioma li a:hover { background: var(--linha2); }
+.idioma li a[aria-current] { color: var(--texto); font-weight: bold; text-decoration: none; }
 
 #menu { margin: 10px 0; padding: 5px 8px; background: var(--faixa); border: 1px solid var(--borda); }
-#menu a { display: inline-block; margin-right: 14px; padding: 2px 0; }
+/* linhas cheias vão até a borda; o ::after empurra a última linha para a esquerda */
+#menu { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 14px; }
+#menu::after { content: ""; flex: auto; }
+#menu a { padding: 2px 0; }
 
 .trilha { margin: 12px 0 6px; font-weight: bold; }
 h1 { margin: 0 0 10px; font: bold 21px/1.25 "Trebuchet MS", Verdana, sans-serif; color: var(--hera); }
@@ -152,6 +166,7 @@ td .termo { margin: 6px 0 2px; }
 .analise p { margin: 8px 10px; }
 
 @media (max-width: 640px) {
+  #menu { justify-content: flex-start; }  /* poucos links por linha: espalhar deixaria buracos */
   .analise { grid-template-columns: minmax(0, 1fr); }
   body { padding: 0; font-size: 14px; }
   #quadro { border: 0; }
