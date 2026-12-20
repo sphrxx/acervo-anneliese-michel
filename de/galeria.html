@@ -55,7 +55,7 @@
   <main>
   <p class="trilha"><a href="index.html">Archiv Anneliese Michel</a> » <a href="index.html#midia">Medien</a> » Fotos</p>
   <h1>Fotos</h1>
-  <p class="nota">Die Bildunterschriften beschreiben das Bild oder wiederholen den Dateinamen. Die meisten haben weder Datum noch Urheber. Klicken Sie auf ein Foto, um die Datei in einem neuen Tab zu öffnen.</p>
+  <p class="nota">Die Bildunterschriften beschreiben das Bild oder wiederholen den Dateinamen. Die meisten haben weder Datum noch Urheber. Klicken Sie auf ein Foto, um es zu vergrößern, und blättern Sie mit den Pfeilen zum nächsten oder vorherigen.</p>
   <p>Auf dieser Seite: <a href="#g1">Porträts</a>, <a href="#g2">Kindheit und Jugend</a>, <a href="#g3">Familie und Peter H.</a>, <a href="#g4">Priester und Bischof</a>, <a href="#g5">Der Prozess, 1978</a>, <a href="#g6">Die Exhumierung, 1978</a>, <a href="#g7">Das Zimmer</a>, <a href="#g8">Das Grab</a></p>
   <h2 class="faixa" id="g1">Porträts</h2>
   <div class="album">
@@ -170,5 +170,17 @@
     <p>Jeder Text gibt die Quelle an, aus der die Information stammt.</p>
   </footer>
 </div>
+<dialog id="visor" aria-label="Fotobetrachter" closedby="any">
+  <div class="barra">
+    <span class="conta"></span>
+    <a class="arquivo" target="_blank" rel="noopener">Datei öffnen</a>
+    <form method="dialog"><button>Schließen</button></form>
+  </div>
+  <button type="button" class="anterior" aria-label="Vorheriges Foto" title="Vorheriges Foto">&lsaquo;</button>
+  <div class="foto"></div>
+  <button type="button" class="proxima" aria-label="Nächstes Foto" title="Nächstes Foto" autofocus>&rsaquo;</button>
+  <div class="legenda" aria-live="polite"></div>
+</dialog>
+<script src="../visor.js"></script>
 </body>
 </html>

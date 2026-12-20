@@ -108,6 +108,23 @@ h3 { margin: 14px 0 6px; font-size: 13px; }
 .faixa { margin: 0 0 8px; padding: 6px 8px; background: var(--hera); color: #fff; font: bold 14px "Trebuchet MS", Verdana, sans-serif; }
 summary { margin-bottom: 12px; padding: 7px 10px; background: var(--faixa); border: 1px solid var(--borda); font-weight: bold; cursor: pointer; }
 
+/* Visualizador de fotos (visor.js): setas dos lados; no celular, embaixo da foto */
+#visor { width: calc(100vw - 20px); height: calc(100dvh - 20px); max-width: 1200px; max-height: none; padding: 10px; background: var(--pagina); color: var(--texto); border: 1px solid var(--hera); }
+#visor[open] { display: grid; grid-template: "barra barra barra" auto "anterior foto proxima" minmax(0, 1fr) "legenda legenda legenda" auto / 52px minmax(0, 1fr) 52px; gap: 8px; }
+#visor::backdrop { background: rgb(29 35 30 / .8); }
+html:has(#visor[open]) { overflow: hidden; }
+#visor .barra { grid-area: barra; display: flex; align-items: center; gap: 14px; }
+#visor .conta { margin-right: auto; font-weight: bold; }
+#visor .foto { grid-area: foto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+#visor .foto img { max-width: 100%; max-height: 100%; object-fit: contain; }
+#visor .legenda { grid-area: legenda; text-align: center; }
+#visor button { padding: 5px 10px; background: var(--faixa); color: var(--texto); border: 1px solid var(--borda); font: inherit; cursor: pointer; }
+#visor button:hover { background: var(--linha2); }
+#visor button:focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
+#visor .anterior { grid-area: anterior; }
+#visor .proxima { grid-area: proxima; }
+#visor .anterior, #visor .proxima { padding: 0; font-size: 40px; line-height: 1; }
+
 /* Vídeos e livros: capa à esquerda, texto à direita */
 .video, .livro { display: grid; gap: 16px; margin: 0 0 10px; padding: 10px; background: var(--linha1); border: 1px solid var(--hera); }
 .video { grid-template-columns: 300px minmax(0, 1fr); }
@@ -166,6 +183,7 @@ td .termo { margin: 6px 0 2px; }
 .analise p { margin: 8px 10px; }
 
 @media (max-width: 640px) {
+  #visor[open] { grid-template: "barra barra" auto "foto foto" minmax(0, 1fr) "legenda legenda" auto "anterior proxima" 48px / 1fr 1fr; }
   .analise { grid-template-columns: minmax(0, 1fr); }
   body { padding: 0; font-size: 15px; line-height: 1.6; }
   #quadro { border: 0; padding: 12px; }

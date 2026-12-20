@@ -71,5 +71,17 @@
     <p>Cada texto indica a fonte de onde veio a informação.</p>
   </footer>
 </div>
+<dialog id="visor" aria-label="Visualizador de fotos" closedby="any">
+  <div class="barra">
+    <span class="conta"></span>
+    <a class="arquivo" target="_blank" rel="noopener">Abrir o arquivo</a>
+    <form method="dialog"><button>Fechar</button></form>
+  </div>
+  <button type="button" class="anterior" aria-label="Foto anterior" title="Foto anterior">&lsaquo;</button>
+  <div class="foto"></div>
+  <button type="button" class="proxima" aria-label="Próxima foto" title="Próxima foto" autofocus>&rsaquo;</button>
+  <div class="legenda" aria-live="polite"></div>
+</dialog>
+<script src="visor.js"></script>
 </body>
 </html>

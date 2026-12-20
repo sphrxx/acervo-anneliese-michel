@@ -55,7 +55,7 @@
   <main>
   <p class="trilha"><a href="index.html">Acervo Anneliese Michel</a> » <a href="index.html#midia">Mídia</a> » Fotos</p>
   <h1>Fotos</h1>
-  <p class="nota">As legendas descrevem a imagem ou repetem o nome do arquivo. A maioria não tem data nem autoria. Clique em uma foto para abrir o arquivo em outra guia.</p>
+  <p class="nota">As legendas descrevem a imagem ou repetem o nome do arquivo. A maioria não tem data nem autoria. Clique em uma foto para ampliar e use as setas para passar à próxima ou voltar à anterior.</p>
   <p>Nesta página: <a href="#g1">Retratos</a>, <a href="#g2">Infância e juventude</a>, <a href="#g3">Família e Peter H.</a>, <a href="#g4">Padres e bispo</a>, <a href="#g5">O julgamento, 1978</a>, <a href="#g6">A exumação, 1978</a>, <a href="#g7">O quarto</a>, <a href="#g8">O túmulo</a></p>
   <h2 class="faixa" id="g1">Retratos</h2>
   <div class="album">
@@ -170,5 +170,17 @@
     <p>Cada texto indica a fonte de onde veio a informação.</p>
   </footer>
 </div>
+<dialog id="visor" aria-label="Visualizador de fotos" closedby="any">
+  <div class="barra">
+    <span class="conta"></span>
+    <a class="arquivo" target="_blank" rel="noopener">Abrir o arquivo</a>
+    <form method="dialog"><button>Fechar</button></form>
+  </div>
+  <button type="button" class="anterior" aria-label="Foto anterior" title="Foto anterior">&lsaquo;</button>
+  <div class="foto"></div>
+  <button type="button" class="proxima" aria-label="Próxima foto" title="Próxima foto" autofocus>&rsaquo;</button>
+  <div class="legenda" aria-live="polite"></div>
+</dialog>
+<script src="visor.js"></script>
 </body>
 </html>

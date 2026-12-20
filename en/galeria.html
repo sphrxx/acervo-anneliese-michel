@@ -55,7 +55,7 @@
   <main>
   <p class="trilha"><a href="index.html">Anneliese Michel Archive</a> » <a href="index.html#midia">Media</a> » Photos</p>
   <h1>Photos</h1>
-  <p class="nota">The captions describe the image or repeat the file name. Most have no date or author. Click a photo to open the file in another tab.</p>
+  <p class="nota">The captions describe the image or repeat the file name. Most have no date or author. Click a photo to enlarge it and use the arrows to go to the next or previous one.</p>
   <p>On this page: <a href="#g1">Portraits</a>, <a href="#g2">Childhood and youth</a>, <a href="#g3">Family and Peter H.</a>, <a href="#g4">Priests and bishop</a>, <a href="#g5">The trial, 1978</a>, <a href="#g6">The exhumation, 1978</a>, <a href="#g7">The bedroom</a>, <a href="#g8">The grave</a></p>
   <h2 class="faixa" id="g1">Portraits</h2>
   <div class="album">
@@ -170,5 +170,17 @@
     <p>Each text states the source the information came from.</p>
   </footer>
 </div>
+<dialog id="visor" aria-label="Photo viewer" closedby="any">
+  <div class="barra">
+    <span class="conta"></span>
+    <a class="arquivo" target="_blank" rel="noopener">Open the file</a>
+    <form method="dialog"><button>Close</button></form>
+  </div>
+  <button type="button" class="anterior" aria-label="Previous photo" title="Previous photo">&lsaquo;</button>
+  <div class="foto"></div>
+  <button type="button" class="proxima" aria-label="Next photo" title="Next photo" autofocus>&rsaquo;</button>
+  <div class="legenda" aria-live="polite"></div>
+</dialog>
+<script src="../visor.js"></script>
 </body>
 </html>
