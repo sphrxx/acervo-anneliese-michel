@@ -153,9 +153,6 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--her
 .pdf { display: block; position: relative; width: 28px; height: 35px; margin: 2px auto 4px; padding-top: 14px; background: #fff; border: 1px solid #6b716b; color: var(--vinho); font: bold 10px/1.2 Verdana, sans-serif; text-align: center; }
 .pdf::after { content: ""; position: absolute; right: -1px; top: -1px; border: 5px solid; border-color: var(--linha1) var(--linha1) #6b716b #6b716b; }
 .docs .lingua { margin: 0; }
-.versoes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; }
-.versoes a { display: inline-flex; align-items: center; gap: 6px; }
-.versoes img { border: 1px solid var(--borda); }
 .docs td.num { width: 104px; }
 .baixar { display: flex; align-items: center; justify-content: center; gap: 6px; width: 88px; margin: 6px auto 0; padding: 5px 0; background: var(--faixa); border: 1px solid var(--borda); }
 .abrir { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; background: var(--faixa); border: 1px solid var(--borda); }
