@@ -176,5 +176,17 @@
     <p>Each text states the source the information came from.</p>
   </footer>
 </div>
+<dialog id="visor" aria-label="Photo viewer" closedby="any">
+  <div class="barra">
+    <span class="conta"></span>
+    <a class="arquivo" target="_blank" rel="noopener">Open the file</a>
+    <form method="dialog"><button>Close</button></form>
+  </div>
+  <button type="button" class="anterior" aria-label="Previous photo" title="Previous photo">&lsaquo;</button>
+  <div class="foto"></div>
+  <button type="button" class="proxima" aria-label="Next photo" title="Next photo" autofocus>&rsaquo;</button>
+  <div class="legenda" aria-live="polite"></div>
+</dialog>
+<script src="../visor.js"></script>
 </body>
 </html>
