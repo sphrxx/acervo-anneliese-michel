@@ -24,7 +24,7 @@ body {
 
 a { color: var(--vinho); }
 a:hover { color: #b0303f; }
-a:focus-visible, summary:focus-visible, .tocador :focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
+a:focus-visible, summary:focus-visible, .tocador :focus-visible, #topo form :focus-visible, #mais:focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
 
 #quadro {
   max-width: 980px;
@@ -39,8 +39,15 @@ a:focus-visible, summary:focus-visible, .tocador :focus-visible { outline: 2px s
 #topo img { display: block; width: 78px; height: 98px; object-fit: cover; object-position: top; border: 1px solid var(--hera); }
 #topo .nome { font: bold 28px/1.15 "Trebuchet MS", Verdana, sans-serif; color: var(--hera); text-decoration: none; }
 #topo p { margin: 4px 0 0; }
+/* À direita do topo: idioma e busca */
+.lado { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; gap: 8px; margin-left: auto; }
+#topo form { display: flex; gap: 4px; }
+#topo input, #topo button, #mais { padding: 4px 8px; border: 1px solid var(--borda); border-radius: 0; color: var(--texto); font: inherit; font-size: 12px; }
+#topo input { flex: 1; width: 170px; min-width: 0; background: #fff; }
+#topo button, #mais { background: var(--faixa); font-weight: bold; cursor: pointer; }
+#topo button:hover, #mais:hover { background: var(--linha2); }
 /* Seletor de idioma: botão com a bandeira, abre a lista */
-.idioma { position: relative; margin-left: auto; align-self: flex-start; }
+.idioma { position: relative; margin-left: auto; }
 #topo .idioma summary { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 8px; font-size: 12px; white-space: nowrap; list-style: none; }
 .idioma summary::-webkit-details-marker { display: none; }
 .idioma summary::after { content: "▾"; }
@@ -92,6 +99,10 @@ figcaption { margin-top: 4px; font-size: 11px; line-height: 1.4; }
 
 .nota { margin: 0 0 14px; padding: 8px 10px; background: #f4ead2; border: 1px solid #a8925a; }
 .nota.aviso { background: #f0dcdc; border-color: var(--vinho); }
+
+/* Resultados da busca, nos mesmos quadros dos posts */
+#achados h2 a { float: none; margin: 0; font-weight: bold; }
+mark { background: #f0dc9a; color: inherit; }
 
 /* Referências */
 sup.ref { font-size: 10px; line-height: 0; white-space: nowrap; }
@@ -222,6 +233,13 @@ td .termo { margin: 6px 0 2px; }
   #topo img { width: 58px; height: 74px; }
   #topo .nome { font-size: 19px; }
   #topo p { font-size: 12px; line-height: 1.4; }
+  /* a busca desce para uma linha própria; 16px evita o zoom do iPhone ao tocar no campo */
+  #topo { flex-wrap: wrap; }
+  #topo > div:not(.lado) { flex: 1; min-width: 0; }
+  .lado { display: contents; }
+  .idioma { align-self: flex-start; }
+  #topo form { flex: 1 0 100%; }
+  #topo input, #topo button, #mais { padding: 7px 10px; font-size: 16px; }
   /* menu em botões: alvo de toque maior que os links soltos */
   #menu { justify-content: flex-start; gap: 6px; padding: 8px; }
   #menu::after { content: none; }
