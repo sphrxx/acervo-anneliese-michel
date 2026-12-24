@@ -19,6 +19,7 @@ body {
   background: var(--fundo);
   color: var(--texto);
   font: 13px/1.55 Verdana, Geneva, sans-serif;
+  overflow-wrap: break-word; /* palavra longa demais quebra em vez de sair da caixa */
 }
 
 a { color: var(--vinho); }
@@ -135,6 +136,7 @@ html:has(#visor[open]) { overflow: hidden; }
 .livro h3 { font-size: 12px; }
 .video p, .livro p { max-width: 70ch; margin: 0 0 8px; }
 .video .ficha { font-size: 11px; }
+audio { max-width: 100%; }
 video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--hera); border: 1px solid var(--hera); }
 .capa { display: block; align-self: start; position: relative; }
 .capa img { display: block; width: 100%; border: 1px solid var(--hera); }
@@ -154,7 +156,7 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--her
 .pdf::after { content: ""; position: absolute; right: -1px; top: -1px; border: 5px solid; border-color: var(--linha1) var(--linha1) #6b716b #6b716b; }
 .docs .lingua { margin: 0; }
 .docs td.num { width: 104px; }
-.baixar { display: flex; align-items: center; justify-content: center; gap: 6px; width: 88px; margin: 6px auto 0; padding: 5px 0; background: var(--faixa); border: 1px solid var(--borda); }
+.baixar { display: flex; align-items: center; justify-content: center; gap: 6px; width: fit-content; min-width: 88px; margin: 6px auto 0; padding: 5px 8px; background: var(--faixa); border: 1px solid var(--borda); }
 .abrir { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 5px 10px; background: var(--faixa); border: 1px solid var(--borda); }
 .baixar:hover, .abrir:hover { background: var(--pagina); }
 
@@ -182,7 +184,7 @@ td .termo { margin: 6px 0 2px; }
 .analise .nao h3 { background: var(--vinho); }
 .analise p { margin: 8px 10px; }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) { /* abaixo disso a tabela de Documentos em alemão não cabe */
   #visor[open] { grid-template: "barra barra" auto "foto foto" minmax(0, 1fr) "legenda legenda" auto "anterior proxima" 48px / 1fr 1fr; }
   .analise { grid-template-columns: minmax(0, 1fr); }
   body { padding: 0; font-size: 15px; line-height: 1.6; }
