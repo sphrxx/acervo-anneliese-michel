@@ -24,7 +24,7 @@ body {
 
 a { color: var(--vinho); }
 a:hover { color: #b0303f; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
+a:focus-visible, summary:focus-visible, .tocador :focus-visible { outline: 2px solid var(--vinho); outline-offset: 2px; }
 
 #quadro {
   max-width: 980px;
@@ -127,16 +127,17 @@ html:has(#visor[open]) { overflow: hidden; }
 #visor .anterior, #visor .proxima { padding: 0; font-size: 40px; line-height: 1; }
 
 /* Vídeos e livros: capa à esquerda, texto à direita */
-.video, .livro { display: grid; gap: 16px; margin: 0 0 10px; padding: 10px; background: var(--linha1); border: 1px solid var(--hera); }
+.video, .livro, .audio { margin: 0 0 10px; padding: 10px; background: var(--linha1); border: 1px solid var(--hera); }
+.video, .livro { display: grid; gap: 16px; }
 .video { grid-template-columns: 300px minmax(0, 1fr); }
 .livro { grid-template-columns: 150px minmax(0, 1fr); }
 .video.local { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-.video:nth-of-type(even), .livro:nth-of-type(even) { background: var(--linha2); }
-.video h3, .livro h2 { margin: 0 0 4px; font: bold 15px/1.35 "Trebuchet MS", Verdana, sans-serif; color: var(--hera); }
+.video:nth-of-type(even), .livro:nth-of-type(even), .audio:nth-of-type(even) { background: var(--linha2); }
+.video h3, .livro h2, .audio h3 { margin: 0 0 4px; font: bold 15px/1.35 "Trebuchet MS", Verdana, sans-serif; color: var(--hera); }
 .livro h3 { font-size: 12px; }
 .video p, .livro p { max-width: 70ch; margin: 0 0 8px; }
+.audio > p { margin: 0; }
 .video .ficha { font-size: 11px; }
-audio { max-width: 100%; }
 video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--hera); border: 1px solid var(--hera); }
 .capa { display: block; align-self: start; position: relative; }
 .capa img { display: block; width: 100%; border: 1px solid var(--hera); }
@@ -150,6 +151,34 @@ video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--her
 .botoes a:hover { background: var(--pagina); }
 .lingua { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
 .lingua img { border: 1px solid var(--borda); }
+
+/* Tocador dos áudios (tocador.js): nome do arquivo na faixa, controles embaixo */
+.tocador { margin: 10px 0 0; background: var(--pagina); border: 1px solid var(--borda); }
+.tocador p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 4px 4px 4px 10px; background: var(--faixa); border-bottom: 1px solid var(--borda); font-size: 12px; }
+.tocador .baixar { margin: 0 0 0 auto; background: var(--pagina); }
+.tocador .baixar:hover { background: var(--linha2); }
+.tocador audio[controls] { display: block; width: 100%; }
+.controles:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px; }
+.controles button { display: grid; place-items: center; height: 34px; padding: 0; cursor: pointer; }
+.controles svg { fill: currentColor; }
+.controles .linha { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.controles [aria-pressed="false"] .apertado, .controles [aria-pressed="true"] .solto { display: none; }
+/* mesmo vinho com relevo da pasta de conteúdo sensível */
+.toca { width: 48px; background: var(--vinho); color: #fff; border: 1px solid #3d0d14; box-shadow: inset 1px 1px #b55a66; }
+.toca:hover { background: #b0303f; }
+.mudo { width: 34px; background: var(--faixa); color: var(--hera); border: 1px solid var(--borda); }
+.mudo:hover { background: var(--linha2); }
+.mudo[aria-pressed="true"] { color: var(--vinho); }
+.relogio { white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.controles input { --cor: var(--vinho); appearance: none; -webkit-appearance: none; flex: 1 1 0; min-width: 0; height: 34px; margin: 0; background: none; cursor: pointer; }
+.controles .volume { --cor: var(--hera); flex: 0 0 84px; }
+/* cada navegador só aceita a regra com o próprio prefixo, por isso elas se repetem */
+.controles input::-webkit-slider-runnable-track { height: 10px; background: linear-gradient(var(--cor) 0 0) 0 / var(--cheio, 0%) 100% no-repeat, var(--linha2); border: 1px solid var(--borda); }
+.controles input::-moz-range-track { height: 8px; background: linear-gradient(var(--cor) 0 0) 0 / var(--cheio, 0%) 100% no-repeat, var(--linha2); border: 1px solid var(--borda); }
+.controles input::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 20px; margin-top: -6px; background: var(--pagina); border: 1px solid var(--hera); box-shadow: inset 0 0 0 2px var(--faixa); }
+.controles input::-moz-range-thumb { box-sizing: border-box; width: 10px; height: 20px; border-radius: 0; background: var(--pagina); border: 1px solid var(--hera); box-shadow: inset 0 0 0 2px var(--faixa); }
+/* celular e tablet têm botão de volume, e o iPhone ignora o da página */
+@media (pointer: coarse) { .controles .volume { display: none; } }
 
 /* Documentos: tipo do arquivo, língua e botão de baixar */
 .pdf { display: block; position: relative; width: 28px; height: 35px; margin: 2px auto 4px; padding-top: 14px; background: #fff; border: 1px solid #6b716b; color: var(--vinho); font: bold 10px/1.2 Verdana, sans-serif; text-align: center; }
@@ -216,6 +245,10 @@ td .termo { margin: 6px 0 2px; }
   .video, .video.local { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .livro { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .livro .capa { width: 150px; }
+  /* a barra ocupa a linha toda, com os botões embaixo */
+  .controles .posicao { order: -1; flex-basis: 100%; }
+  .controles .toca { height: 40px; width: 56px; }
+  .controles .mudo { height: 40px; width: 40px; margin-left: auto; }
   thead { display: none; }
   table, caption, tbody, tr, td { display: block; }
   td, td.num, td.fonte, td.data, td.nome { width: auto; padding: 5px 12px; text-align: left; font-size: 14px; }
